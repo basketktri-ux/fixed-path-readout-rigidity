@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the associated preprint when using the research or its verification code."
+title: "Fixed Path Readout Rigidity — manuscript and verification code"
+type: software
+version: "1.0.0"
+date-released: "2026-12-18"
+authors:
+  - family-names: "Öğüt"
+    given-names: "Yusuf Kaan"
+repository-code: "https://github.com/basketktri-ux/fixed-path-readout-rigidity"
+preferred-citation:
+  type: unpublished
+  title: "Fixed path readout at multiple interference phases: Exact phase counts and three-phase rigidity"
+  authors:
+    - family-names: "Öğüt"
+      given-names: "Yusuf Kaan"
+  year: 2026
+  version: "1"
+  url: "https://github.com/basketktri-ux/fixed-path-readout-rigidity/blob/v1.0.0/paper/Fixed-Path-Readout-Rigidity.pdf"

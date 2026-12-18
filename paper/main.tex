@@ -1,0 +1,1166 @@
+% !TeX program = pdflatex
+% Standalone REVTeX manuscript. All diagrams are drawn here in TikZ.
+% Build with pdflatex, bibtex, pdflatex, pdflatex. See the bundled main.bbl.
+\documentclass[aps,pra,reprint,amsmath,amssymb,nofootinbib,notitlepage,
+  longbibliography]{revtex4-2}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{bm}
+\definecolor{pine}{HTML}{086A72}
+\definecolor{ember}{HTML}{A64620}
+\definecolor{graphite}{HTML}{303D48}
+\definecolor{axisgray}{HTML}{737F87}
+\definecolor{linkblue}{HTML}{164F7C}
+\usepackage[unicode=true,colorlinks=true,citecolor=linkblue,
+ linkcolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{
+  pdftitle={Fixed path readout at multiple interference phases: Exact phase counts and three-phase rigidity},
+  pdfauthor={Yusuf Kaan Öğüt},
+  pdfsubject={Quantum information and interferometry},
+  pdfkeywords={which-path information, discrimination, rigidity, three-phase optimum}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\prj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ud}{\bm u}
+\newcommand{\us}{\bm u_\star}
+\newcommand{\rd}{\bm r}
+\newcommand{\gs}{g_\star}
+\newcommand{\rs}{\rho_\star}
+\newcommand{\Dt}{D_{\mathrm{tr}}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Prob}{\operatorname{Pr}}
+\newcommand{\plus}[1]{\left[#1\right]_{+}}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\figfont}{\sffamily\footnotesize}
+\begin{document}
+\title{Fixed path readout at multiple interference phases:\texorpdfstring{\\}{ }Exact phase counts and three-phase rigidity}
+\author{Yusuf Kaan Öğüt}
+\email{yugusugufkagagan@gmail.com}
+\noaffiliation
+
+\date{December 2026 \quad$\cdot$\quad Research preprint, version 1}
+\begin{abstract}
+A source sets the interference phase of a path qubit by changing the input of a quantum memory. A reader receives the memory and must guess the path without learning the phase label. We ask when one binary measurement can attain the separate optimum at several prescribed phases. If the path probability is constant on a joint subspace of dimension $\ell$, the number of phases is bounded by $\ell$. We give the sharp count for an arbitrary prescribed measurement in terms of the multiplicities of its eigenvalues zero and one. Optimizing the measurement leaves an integer rank obstruction when the support and memory dimensions coincide. We determine the optimal common score for two phases in dimension two and for three equally spaced phases in dimension three. The latter proof uses certified scalar inequalities. A constant guess becomes optimal above an explicit coherence threshold. Below it, for unequal path priors, the optimal apparatus and inputs are unique up to a common basis change. Their distance from the optimum scales at most as the square root of the score deficit, with sharp exponent. We also give a conditional qubit test of a common reader with finite calibration data.
+\end{abstract}
+\maketitle
+
+\section{A reader without the phase label}
+
+A beam splitter sends a particle into two arms with probabilities $3/4$ and $1/4$. A three-level marker undergoes a cyclic permutation in arm 1. Arm 0 leaves the marker unchanged. A source varies the marker input between runs. Both arm operations preserve norms, so every input, including any coherent superposition, gives the same path probabilities. Yet the phase of the interference fringe can change.
+
+Suppose the source selects one of three phases separated by $120^\circ$ with a common off-diagonal magnitude $0.40$ in the qubit marginal. A reader told the phase can guess the path with probability $0.80$ on suitable pure preparations. How well can the reader do with a single fixed measurement? Even allowing an arbitrary unitary in the second arm, the best common score is about $0.760016$. The best constant guess scores $0.75$.
+
+The distinction between a fixed path probability and variable interference motivates the \href{https://github.com/basketktri-ux/cross-probability-links/tree/v1.0.0}{companion paper}~\cite{companion}. It asks when invariance of one probability warrants an interpretation as objective chance. Here the preparation and measurement rules alone define the optimization. Our results do not require any position on the meaning of a probability.
+
+\subsection{What is fixed}
+
+Let $0<q<1$, $p=1-q$, $\kappa=\sqrt{pq}$ and $g_0=\max(q,p)$. Write $\D(H)$ for the density matrices on $H$. An isometry $V$ maps an input space $\C^\ell$ into a path qubit and a memory $\C^m$. On the entire range of $V$ the path-zero effect $E_0=\prj{0}$ has expectation $q$. Polarization gives
+\begin{align}
+ V^\dagger(E_0\otimes I)V&=qI, \label{eq:compression}\\
+ V&=\sqrt q\,\ket{0}\otimes A+\sqrt p\,\ket{1}\otimes B .
+ \label{eq:isom}
+\end{align}
+Indeed the two blocks divided by $\sqrt q,\sqrt p$ are isometries $A,B:\C^\ell\to\C^m$, so $\ell\le m$. Scalar compression also occurs in higher-rank numerical ranges and private codes~\cite{ckz,kribs}. Only one path effect is constrained here.
+
+For $\tau\in\D(\C^\ell)$ set $w=\tr(A^\dagger B\tau)$. One binary measurement has effects $F_+=F$ and $F_-=I-F$ for guesses 0 and 1. All classical processing of its outcome belongs to this decision rule. The memory includes any side information available to the reader. The path marginal and success probability are
+\begin{align}
+ \rho&=\begin{pmatrix}q&\kappa\bar w\\\kappa w&p\end{pmatrix},\nonumber\\
+ \gamma&=\tr[(qA^\dagger FA+p B^\dagger(I-F)B)\tau].
+ \label{eq:score}
+\end{align}
+The source chooses a realization for each requested phase. The reader has no separate label and cannot change the guess after disclosure.
+
+For a pure input $\psi$, the two conditional memory states $A\psi,B\psi$ have overlap $w$. The positive spectral projection of $q\prj{A\psi}-p\prj{B\psi}$ gives the Helstrom optimum~\cite{wat}
+\begin{equation}
+ G_q(|w|)=\tfrac12(1+\sqrt{1-4\kappa^2|w|^2}).
+ \label{eq:purehel}
+\end{equation}
+This also bounds the score for a mixed input, by giving its purification to the reader. It is the familiar visibility bound~\cite{englert,coles,bagan,bu}. Choose $g_0<g<1$ and prescribe
+\begin{equation}
+  r=\sqrt{g(1-g)}/\kappa,\quad w_j=r\lambda_j,\quad
+  |\lambda_j|=1 .
+ \label{eq:target}
+\end{equation}
+Each target has benchmark $g$. The off-diagonal magnitude $\kappa r$ stays fixed when a reader falls short of that benchmark.
+
+\subsection{The order of the choices}
+
+Discrimination with postmeasurement information allows processing to depend on information received after measurement~\cite{carmeli}. Here a guess is final before any label is disclosed. Siddiqui~\cite{siddiqui} studies the distinguishability available at fixed fringe amplitude for a given apparatus, with the optimal readout for each marker input (Sec.~II). We optimize the apparatus for a list of complex amplitudes and require one decision rule across the list. The list may be specified before the apparatus is built.
+
+This problem is sensitive to the scope of the calibration. For unit memory vectors $a,b'$ with $\langle a|b'\rangle=r$, the states
+\begin{equation}
+ \sqrt q\,\ket{0}\ket{a}+\lambda\sqrt p\,\ket{1}\ket{b'},
+ \qquad |\lambda|=1
+ \label{eq:counter}
+\end{equation}
+let one Helstrom reader attain $g$ on the whole circle. Their common span contains states localized in either arm. On this span the compressed path effect has eigenvalues zero and one, in violation of Eq.~\eqref{eq:compression}. Testing selected frequencies alone would miss this distinction.
+
+\section{Exact phase counts}\label{sec:counts}
+
+For a fixed reader let $k=\dim\ker(I-F)$, $h=\dim\ker F$. Define
+\begin{align}
+ \alpha&=\sqrt{\frac{q(1-g)}{pg}},\qquad \beta=\sqrt{\frac{qg}{p(1-g)}},\nonumber\\
+ \delta&=\frac{\log\beta}{\log(\beta/\alpha)}
+ =\tfrac12\left(1+\frac{\log(q/p)}{\log(g/(1-g))}\right).
+ \label{eq:delta}
+\end{align}
+Then $0<\alpha<1<\beta$, $0<\delta<1$ and $\alpha^\delta\beta^{1-\delta}=1$.
+
+\begin{theorem}[Prescribed binary effect]\label{th:fixed}
+For a given $F$ the largest number of distinct phases at which a common support of dimension $\ell$ can attain $g$ is
+\begin{equation}
+ N_F=\min\{\ell,\lfloor k/\delta\rfloor,
+                        \lfloor h/(1-\delta)\rfloor\}.
+ \label{eq:capacity}
+\end{equation}
+Every list of at most $N_F$ distinct phases is attainable by a suitable choice of $A,B$ and inputs. The support is designed for the list and then held fixed.
+\end{theorem}
+
+\begin{proof}
+\emph{Where equality can occur.} For any phase $\lambda$ put
+\begin{align*}
+ X&=(\sqrt q\sqrt F A\sqrt\tau,\sqrt p\sqrt{I-F} B\sqrt\tau),\\
+ Y&=(\bar\lambda\sqrt p\sqrt F B\sqrt\tau,
+       \lambda\sqrt q\sqrt{I-F} A\sqrt\tau).
+\end{align*}
+In the direct sum of Hilbert--Schmidt spaces the squared norms are $\gamma$ and $1-\gamma$. Expanding gives
+\begin{align}
+ &\|\sqrt{1-g}X-\sqrt gY\|^2 \nonumber\\
+ &=g-(2g-1)\gamma-2\kappa\sqrt{g(1-g)}\Re(\bar\lambda w).
+ \label{eq:resid}
+\end{align}
+At $w=r\lambda$ this equals $(2g-1)(g-\gamma)$. Vanishing requires every vector $v$ in the range of $\tau$ to obey
+\begin{align*}
+ \sqrt F(Bv-\lambda\alpha Av)&=0,\\
+ \sqrt{I-F}(Bv-\lambda\beta Av)&=0 .
+\end{align*}
+On an intermediate eigenspace of $F$ both equations apply. As $\alpha\ne\beta$, both images have zero component there. Write $P_1,P_0$ for the endpoint projections, $E=\operatorname{ran}(P_1+P_0)$ and $D=\alpha P_1+\beta P_0$. We obtain
+\begin{equation}
+ Av,Bv\in E,\qquad Bv=\lambda DAv .
+ \label{eq:saturate}
+\end{equation}
+Conversely, for a unit $v$ satisfying Eq.~\eqref{eq:saturate}, the two scaled vectors in the norm coincide for $\tau=\prj{v}$. Equating their squared norms yields $\gamma=g$. Now $\bar\lambda w$ is real and Eq.~\eqref{eq:resid} gives $w=r\lambda$.
+
+\emph{Necessary dimensions.} Choose one such unit $v_j$ for each of $a$ distinct phases. Since $B^\dagger DA v_j=\bar\lambda_jv_j$, these vectors are independent. On their $a$-dimensional span define $Tv_j=\bar\lambda_jv_j$ and restrict $A,B$ to $A_0,B_0$. Then $DA_0=B_0T$ and
+\begin{equation}
+ H^2=A_0^\dagger D^2 A_0=T^\dagger T,\quad
+ H\succ0,\quad \det H=1 .
+ \label{eq:volume}
+\end{equation}
+All eigenvalues of $H$ lie in $[\alpha,\beta]$. The range of $A_0$ meets the zero eigenspace of $F$ in at least $(a-k)_+$ dimensions and the one eigenspace in at least $(a-h)_+$. These intersections force eigenvalues $\beta$ and $\alpha$, respectively. This is the two-point case of Hermitian compression interlacing~\cite{fanpall}. Thus
+\[
+ \alpha^{\min(k,a)}\beta^{(a-k)_+}\le1\le
+ \alpha^{(a-h)_+}\beta^{\min(h,a)}.
+\]
+Taking logarithms gives $k\ge\lceil a\delta\rceil$, $h\ge\lceil a(1-\delta)\rceil$. Also $a\le\ell$.
+
+\emph{Attainment.} For $a\ge1$ satisfying both constraints, put $j=\lfloor a\delta\rfloor$. If $a\delta=j$, choose $j$ orthonormal columns of $A_0$ in the one eigenspace and $a-j$ in the zero eigenspace. Otherwise use $j$ and $a-1-j$ such columns. Choose the remaining column as $\sqrt{\chi}\,e_1+\sqrt{1-\chi}\,e_0$ on an unused pair of unit eigenvectors, where
+\[
+ t=(\alpha^j\beta^{a-1-j})^{-1},\qquad
+ \chi=(\beta^2-t^2)/(\beta^2-\alpha^2).
+\]
+Indeed $\alpha<t<\beta$ by Eq.~\eqref{eq:delta}. Both constructions make the positive factor $H$ in $DA_0=JH$ have determinant one, with $J$ isometric.
+
+For every square invertible $H$ with $|\det H|=1$, there is a unitary $W$ such that $WH$ has any prescribed unimodular eigenvalues. This is a special case of Weyl--Horn~\cite{horn}. In detail, the geometric mean decomposition~\cite{gmd} gives $H=QRP^\dagger$ with $P,Q$ unitary and $R$ upper triangular with diagonal one. Take $W=P\operatorname{diag}(\bar\lambda_j)Q^\dagger$. With $B_0=JW^\dagger$ the unit eigenvectors of $WH$ give Eq.~\eqref{eq:saturate}. Extend both isometries independently to $\ell$ columns in $\C^m$. The empty list needs no construction.
+\end{proof}
+
+\begin{corollary}[Choice of one reader]\label{cor:free}
+When the reader is a design variable, $a\le\ell$ phases are attainable exactly if
+\begin{equation}
+ \lceil a\delta\rceil+\lceil a(1-\delta)\rceil
+ =a+\mathbf 1_{\{a\delta\notin\mathbb Z\}}\le m .
+ \label{eq:det}
+\end{equation}
+Writing $\nu=\ell\delta$, the maximum is $\ell$ for $m>\ell$ or $\nu\in\mathbb Z$, and $\ell-1$ otherwise. For $m=\ell$, attaining $\ell$ phases forces a projection of rank $\nu$.
+\end{corollary}
+\begin{proof}
+The endpoint spaces share the memory dimension. Whenever the sum fits, complete them to complementary spaces of a projection. When $a=m=\ell$ the sum must equal $m$, leaving no intermediate eigenspace.
+\end{proof}
+
+At $q=3/4$, $g=9/10$ one finds $\delta=3/4$. For $\ell=m=3$ a putative three-phase reader would need rank $9/4$. Any two phases work. With $\ell=3$, $m=4$, a reader of spectrum $(1,1,1,0)$ serves any three, but $(1,1,1/2,0)$ still serves at most two. Replacing a lone zero eigenvalue by a small positive number removes exact attainment altogether, even though each score changes by at most the size of the perturbation.
+
+\section{How close can one reader get?}\label{sec:robust}
+
+For $g_0<g<1$ fix $n=\ell=m\ge2$ and a list
+$\Lambda=(\lambda_1,\ldots,\lambda_n)$ of distinct unit phases.
+The target marginals stay on the \emph{original} circle of off-diagonal magnitude $\kappa r$ even when success below $g$ is allowed. Moving the circle with
+the attained score would pose a different problem. In Eq.~\eqref{eq:isom} absorb the unitary
+$A$ into the input, so $A=\id$ and $B=U$. For $F=F_+$ let
+\begin{align}
+ w_j&=\tr(U\tau_j),\qquad \gamma_j=\tr(H_F\tau_j),\nonumber\\
+ H_F&=qF+(1-q)U^\dagger(\id-F)U .
+ \label{eq:gammaU}
+\end{align}
+The designer chooses a common $U$, one effect $F$ and a realization
+$\tau_j$ for each requested label. The score guaranteed across labels is
+\begin{equation}
+ \Gamma_n(\Lambda)=
+ \max_{U,F,\{\tau_j\}}\ \min_j\gamma_j ,
+ \qquad w_j=r\lambda_j .
+ \label{eq:worst}
+\end{equation}
+Here $U$ is unitary, $0\preceq F\preceq\id$ and the $\tau_j$ are
+density matrices. We suppress $q,g$ in $\Gamma_n$. In minimax
+discrimination one can vary the prior~\cite{minimax}. Here the path
+prior stays fixed. The minimum is over labels after the source and
+reader have been designed.
+
+Every list is feasible. Choose a point of the convex hull of the
+targets that is distinct from each target, for instance their centroid.
+Extend each ray from that point through a target to the unit circle.
+The new endpoints have the chosen point in their convex hull by
+rescaling the convex weights. Their hull thus contains every target.
+Use these endpoints as eigenvalues of $U$ and take diagonal inputs.
+Compactness gives a maximum, and $g_0\le\Gamma_n\le g$.
+Corollary~\ref{cor:free} decides when the upper endpoint is attained.
+
+\subsection{Who chooses the input?}\label{sec:control}
+
+For a feasible list and a fixed $U$, write
+$\mathcal T_j=\{\tau\in\D(\C^n)\mid\tr(U\tau)=r\lambda_j\}$.
+Given a particular input $\tau$, the best measurement on the
+available memory has success
+\begin{align}
+ D_U(\tau)&=q\tau-(1-q)U\tau U^\dagger,\nonumber\\
+ P_{\rm H}(U,\tau)&=\tfrac12(1+\norm{D_U(\tau)}_1).
+ \label{eq:inputH}
+\end{align}
+Here the path-conditioned states are $\tau$ and $U\tau U^\dagger$.
+Their discrimination tests what this input actually supplies.
+
+\begin{proposition}[Control of the preparation]\label{pr:control}
+Let $m=\ell=n$ and fix a unitary $U$ with all $\mathcal T_j$
+nonempty. For a fixed reader, the source can maximize each score
+on $\mathcal T_j$ at a pure input. On those same inputs individually
+chosen readers attain $g$. If the input may be any compatible state,
+the guarantee is
+\begin{equation}
+ \max_{0\preceq F\preceq\id}\min_j
+ \min_{\tau\in\mathcal T_j}\tr(H_F\tau)=g_0.
+ \label{eq:uncontrolled}
+\end{equation}
+This guarantee is unchanged if the unknown inputs must be pure.
+Over all inputs the range of $P_{\rm H}$ on each $\mathcal T_j$ is exactly
+$[g_0,g]$.
+\end{proposition}
+\begin{proof}
+A linear objective attains its maximum at an extreme point of the
+compact slice. Trace and the real and imaginary parts of $w$ impose
+at most three real conditions. At rank $a\ge2$ the $a^2$ Hermitian
+directions on the support admit a nonzero perturbation satisfying
+the homogeneous conditions. Both signs are possible for a small
+perturbation, contradicting extremality. Equation~\eqref{eq:purehel}
+then gives $P_{\rm H}=g$. Optimizing each input this way preserves
+the best common score in Eq.~\eqref{eq:worst}.
+
+Now dephase any feasible input in an eigenbasis of $U$. Its diagonal
+determines $\tr(U\tau)$, so the marginal is unchanged. The resulting
+state commutes with $U$ and the two conditional memories coincide.
+Even a reader chosen for that input achieves at most $g_0$, which a
+constant guess always attains. For any fixed $F$ the minimum of the
+linear score on each slice also has a pure minimizer by the same
+extreme-point argument. Thus a purity promise gives no improvement
+when $F$ must be chosen first. Continuity along the segment joining
+the pure and dephased inputs gives every intermediate value.
+\end{proof}
+
+There is a third task when the source supplies a \emph{specified}
+list of states. Keeping $U$ and those states fixed, set
+$D_j=D_U(\tau_j)$ and let $\pi$ range over probability vectors.
+Then
+\begin{equation}
+ \max_F\min_j\gamma_j =
+ \tfrac12\left(1+\min_\pi
+             \left\|\sum_j\pi_jD_j\right\|_1\right).
+ \label{eq:fixedlist}
+\end{equation}
+Indeed $\gamma_j=1-q+\tr(FD_j)$. Minimizing a weighted score over
+$\pi$ gives its smallest component. Sion's minimax theorem~\cite{sion} applies to the bilinear average on the compact convex sets
+of effects and weights. At fixed weights, projecting onto the
+positive part of $\sum_j\pi_jD_j$ gives the displayed trace norm,
+since each $D_j$ has trace $2q-1$. This interchange holds with
+the preparation fixed. It gives no interchange involving the
+outer optimization over $U$ in Eq.~\eqref{eq:worst}.
+
+\subsection{Two phases at arbitrary separation}
+
+\begin{theorem}[Two-phase optimum]\label{th:pair}
+Let $2\theta\in(0,\pi]$ be the shorter angular separation of the
+two phases. Write $c=r\cos\theta$ and $z=2q-1$. With the nonnegative root $B_\theta$,
+\begin{align}
+ B_\theta^2&=(1-r^2)\frac{1-4\kappa^2c^2}{1-c^2},\nonumber\\
+ \Gamma_2&=\tfrac12(1+\max\{|z|,B_\theta\}) .
+ \label{eq:pair}
+\end{align}
+The same value maximizes the equally weighted mean score.
+\end{theorem}
+\begin{proof}
+A common phase rotation of $U$ leaves $H_F$ unchanged. Take the targets
+to be $r\exp(\pm\ii\theta)$. The line through these points cuts the unit
+circle at $c\pm\ii\sqrt{1-c^2}$. These must be the eigenvalues of
+$U$, since its numerical range is a chord containing both targets.
+In that eigenbasis the two input Bloch vectors have longitudinal
+components $\pm v$, with
+\begin{equation}
+ v=\frac{r\sin\theta}{\sqrt{1-c^2}},\qquad
+ t=\sqrt{1-v^2}=\sqrt{\frac{1-r^2}{1-c^2}} .
+\end{equation}
+Their transverse lengths are at most $t$. The average input $\tau$
+thus has equal diagonal entries and transverse length $t_{\mathrm{av}}\le t$.
+
+The lesser score is at most the mean, whose optimum over $F$ is
+$(1+\norm{D}_1)/2$~\cite{wat} for
+$D=q\tau-(1-q)U\tau U^\dagger$. Its diagonal entries are $z/2$.
+Since $U$ rotates the transverse plane by twice $\arccos c$ up to
+orientation, twice the modulus of the off-diagonal entry is
+$t_{\mathrm{av}}\sqrt{1-4\kappa^2c^2}$. The two eigenvalues give
+\begin{equation}
+ \norm{D}_1=\max\{|z|,t_{\mathrm{av}}\sqrt{1-4\kappa^2c^2}\}.
+\end{equation}
+Choose pure inputs with the same transverse vector of length $t$.
+If $B_\theta\le |z|$, a constant guess is optimal. Otherwise the
+positive spectral projector of $D$ has both diagonal entries $1/2$.
+The same is true of $H_F$ for this projector. The two inputs differ
+only on the diagonal, so the scores coincide and attain the bound.
+\end{proof}
+
+With $d=2g-1$ one has
+\begin{equation}
+ d^2-B_\theta^2=\frac{z^2r^2\sin^2\theta}{1-r^2\cos^2\theta}.
+ \label{eq:separation}
+\end{equation}
+For $q\ne1/2$ every distinct pair incurs a loss. Opposite phases are
+the most demanding, while the loss vanishes as the phases coalesce.
+Thus no strictly positive lower bound on the loss can depend on the
+fractional part of $\nu$ and the dimension alone. For $q=1/2$ every
+pair attains $g$, consistent with $\nu=1$.
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[x=6.72cm,y=3.75cm,font=\figfont,text=graphite]
+ \foreach \y/\lab in {0/0.86,.25/0.87,.50/0.88,.75/0.89,1/0.90}{
+  \draw[axisgray!45,thin] (0,\y)--(1,\y);
+  \node[anchor=east] at (-.012,\y) {\lab};}
+ \draw[graphite] (0,1.05)--(0,0)--(1,0);
+ \draw[ember,dashed,thick] (0,1)--(1,1);
+ \node[anchor=east,ember] at (1,1.08) {Variable readout};
+ \draw[pine,very thick] plot[domain=0:1,samples=100,variable=\t]
+ ({\t},{(sqrt(.52*(1-.36*cos(90*\t)^2)/(1-.48*cos(90*\t)^2))-.72)/.08});
+ \foreach \x in {0,30,60,90,120,150,180}{
+   \draw[graphite] (\x/180,0)--(\x/180,-.027) node[below] {$\x^\circ$};}
+ \node[anchor=west] at (-.08,1.135) {Success probability};
+ \node[anchor=north] at (.5,-.145) {Phase separation $2\theta$};
+ \node[pine] at (.57,.61) {One fixed readout};
+ \filldraw[draw=pine,fill=white,thick] (0,1) circle[radius=1.8pt];
+ \fill[pine] (1,.013878) circle[radius=1.8pt];
+ \node[anchor=east,pine] at (1,.155) {$0.86056$};
+\end{tikzpicture}
+\caption{\label{fig:pair}Optimal guaranteed score for $m=\ell=2$,
+$q=3/4$ and $g=9/10$. The support and common reader are optimized
+for each pair. The open endpoint is the coincident-phase limit.
+For opposite phases the exact value is $(5+\sqrt{13})/10$.}
+\end{figure}
+
+Figure~\ref{fig:pair} shows a loss of almost four percentage points
+at opposite phases. Each point of the curve permits a fresh choice of
+apparatus for the pair. The reader cannot change between its two inputs.
+
+\subsection{A bound for equal support and memory dimensions}
+
+For a list of distinct phases define the Lagrange weights at zero
+\begin{align}
+ l_j&=\prod_{i\ne j}\frac{-\lambda_i}{\lambda_j-\lambda_i},
+ &S_\Lambda&=\sum_j |l_j|,\qquad \mu_j=\frac{|l_j|}{S_\Lambda}.
+ \label{eq:weights}
+\end{align}
+For equally spaced phases $l_j=1/n$. Introduce an auxiliary parameter
+$1/2<h<1$, with $d_h=2h-1$ and $R_h=2\sqrt{h(1-h)}$. Define
+\begin{align}
+ a_k&=(1-q)^{n/2}h^{k/2}(1-h)^{(n-k)/2},\nonumber\\
+ b_k&=q^{n/2}(1-h)^{k/2}h^{(n-k)/2},\nonumber\\
+ \Delta_h&=\min_{0\le k\le n}|a_k-b_k|,\quad k\in\mathbb Z .
+ \label{eq:deth}
+\end{align}
+Here $h$ chooses a bound and does not change the targets.
+
+\begin{theorem}[Loss for a fixed list]\label{th:robust}
+For $n=\ell=m\ge2$, any one support and one binary reader satisfy
+\begin{align}
+ \sum_j\mu_j\delta_j&\ge\Delta_h^2/S_\Lambda^2,\nonumber\\
+ \delta_j&=h-d_h\gamma_j-\kappa R_h
+                 \operatorname{Re}(\bar\lambda_j w_j).
+ \label{eq:witness}
+\end{align}
+This holds for arbitrary input states, even if their marginals miss the
+targets. For the exact marginals in Eq.~\eqref{eq:worst} it implies
+\begin{equation}
+ \Gamma_n\le g-\frac{\Delta_g^2}{(2g-1)S_\Lambda^2}.
+ \label{eq:robust}
+\end{equation}
+The subtracted term is positive precisely when $\nu$ is nonintegral.
+\end{theorem}
+\begin{proof}
+First take $F=P$ a projection of rank $k$, and write $P'=\id-P$.
+Define
+\begin{align}
+ C&=\sqrt{1-q}\bigl(\sqrt h\,P+\sqrt{1-h}\,P'\bigr),\nonumber\\
+ E&=\sqrt q\bigl(\sqrt{1-h}\,P+\sqrt h\,P'\bigr),\nonumber\\
+ Q(\lambda)&=CU-\lambda E .
+ \label{eq:respoly}
+\end{align}
+For $|\lambda|=1$, $Q(\lambda)$ is a contraction. Indeed the row
+$[-\lambda E/\sqrt q,\ C/\sqrt{1-q}]$ is a coisometry, and the
+block column with entries $\sqrt q\,\id$ and $\sqrt{1-q}\,U$ is
+an isometry. Their product is $Q(\lambda)$. Expanding the product with its adjoint
+and using $CE=\kappa R_h\id/2$ gives
+\begin{align}
+ \delta_j&=\tr[Q(\lambda_j)^\dagger Q(\lambda_j)\tau_j]\nonumber\\
+ &\ge\sigma_{\min}^2(Q(\lambda_j))\ge|\det Q(\lambda_j)|^2 .
+ \label{eq:detloss}
+\end{align}
+The last inequality uses that every singular value is at most one.
+
+The polynomial $\mathcal{P}(\lambda)=\det Q(\lambda)$ has constant term
+$a_k\det U$ and leading coefficient $(-1)^n b_k$. Subtract
+$(-1)^n b_k\prod_i(\lambda-\lambda_i)$ to lower the degree to
+at most $n-1$. Interpolation at zero gives
+\begin{equation}
+ \sum_j l_j \mathcal{P}(\lambda_j)=a_k\det U-b_k\prod_j\lambda_j .
+ \label{eq:interp}
+\end{equation}
+Taking moduli and using Cauchy--Schwarz yields
+$|a_k-b_k|\le S_\Lambda(\sum_j\mu_j\delta_j)^{1/2}$.
+
+Every effect $F$ is a convex combination of projections, for instance
+by integrating its spectral projections above thresholds in $[0,1]$.
+The same combination applies to all inputs. Since each loss is affine
+in $F$, minimizing over ranks proves Eq.~\eqref{eq:witness} for every
+binary measurement. This step bounds an average before passing to the worst
+score. It makes no assumption that an optimal minimax reader is
+projective.
+
+For exact targets at $h=g$, $\delta_j=(2g-1)(g-\gamma_j)$.
+The minimum score is at most the weighted mean. Finally, $a_k=b_k$
+at $h=g$ is equivalent to $k=\nu$ by Eq.~\eqref{eq:delta}.
+\end{proof}
+
+For three equally spaced phases one can use more of the determinant than its constant Fourier mode. At $q=3/4,g=9/10$, Eq.~\eqref{eq:robust} gives $0.8991522$ rounded. Appendix~\ref{app:sharper} gives a bound below $0.896885664$ with $h=0.884$. The next section solves the trine problem exactly.
+
+\section{Three equally spaced phases}\label{sec:trine}
+
+Use indices $j=0,1,2$ and $\lambda_j=\exp(2\pi\ii j/3)$, absorbing any common rotation into $U$. Angle brackets denote the uniform mean over the labels. We can assume $q\ge1/2$. Exchanging the paths replaces $(q,U,F,\tau_j)$ by $(p,U^\dagger,I-F,U\tau_jU^\dagger)$ and conjugates the target phases. It preserves every score.
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[x=6.55cm,y=4.3cm,font=\figfont,text=graphite]
+ \foreach \y/\lab in {0/0.75,.2/0.80,.4/0.85,.6/0.90,.8/0.95,1/1}{
+  \draw[axisgray!36,thin] (0,\y)--(1,\y);
+  \node[anchor=east] at (-.014,\y) {\lab};}
+ \fill[ember!9] (0,0) rectangle (.178330,1);
+ \draw[graphite] (0,1.04)--(0,0)--(1,0);
+ \draw[ember,dashed,thick] (0,0)--(1,1);
+ \draw[pine,very thick] (0,0)--(.178330,0);
+ \draw[pine,very thick] plot coordinates {(0.178330,0.000000) (0.183511,0.009774) (0.188770,0.019564) (0.194105,0.029370) (0.199517,0.039192)
+(0.205005,0.049029) (0.210571,0.058883) (0.216213,0.068752) (0.221933,0.078638) (0.227730,0.088539)
+(0.233603,0.098457) (0.239554,0.108391) (0.245582,0.118342) (0.251688,0.128309) (0.257870,0.138293)
+(0.264131,0.148294) (0.270469,0.158311) (0.276884,0.168346) (0.283378,0.178399) (0.289950,0.188469)
+(0.296600,0.198557) (0.303328,0.208663) (0.310136,0.218788) (0.317022,0.228931) (0.323987,0.239094)
+(0.331032,0.249276) (0.338157,0.259478) (0.345362,0.269700) (0.352647,0.279942) (0.360013,0.290206)
+(0.367461,0.300490) (0.374990,0.310797) (0.382601,0.321126) (0.390294,0.331478) (0.398071,0.341853)
+(0.405931,0.352252) (0.413875,0.362676) (0.421903,0.373124) (0.430017,0.383598) (0.438217,0.394099)
+(0.446502,0.404626) (0.454875,0.415180) (0.463335,0.425763) (0.471884,0.436374) (0.480521,0.447014)
+(0.489248,0.457685) (0.498065,0.468386) (0.506972,0.479118) (0.515971,0.489883) (0.525063,0.500679)
+(0.534246,0.511509) (0.543523,0.522372) (0.552893,0.533270) (0.562358,0.544202) (0.571916,0.555168)
+(0.581570,0.566170) (0.591318,0.577207) (0.601161,0.588280) (0.611099,0.599388) (0.621131,0.610531)
+(0.631257,0.621709) (0.641476,0.632921) (0.651787,0.644167) (0.662188,0.655445) (0.672679,0.666755)
+(0.683257,0.678093) (0.693920,0.689459) (0.704663,0.700850) (0.715484,0.712263) (0.726379,0.723694)
+(0.737341,0.735139) (0.748365,0.746593) (0.759445,0.758050) (0.770572,0.769505) (0.781736,0.780948)
+(0.792927,0.792372) (0.804134,0.803767) (0.815341,0.815120) (0.826534,0.826420) (0.837695,0.837651)
+(0.848804,0.848796) (0.859838,0.859837) (0.870772,0.870753) (0.881579,0.881520) (0.892226,0.892110)
+(0.902679,0.902495) (0.912899,0.912640) (0.922845,0.922509) (0.932468,0.932060) (0.941719,0.941248)
+(0.950541,0.950022) (0.958875,0.958326) (0.966655,0.966101) (0.973814,0.973279) (0.980277,0.979788)
+(0.985967,0.985549) (0.990805,0.990479) (0.994710,0.994488) (0.997597,0.997479) (0.999387,0.999352)
+(1.000000,1.000000)};
+ \foreach \x/\lab in {0/0.75,.2/0.80,.4/0.85,.6/0.90,.8/0.95,1/1}{
+    \draw[graphite] (\x,0)--(\x,-.022) node[below] {\lab};}
+ \draw[axisgray,dotted] (.178330,0)--(.178330,1);
+ \node[anchor=north] at (.5,-.116) {Individual optimum $g$};
+ \node[anchor=west] at (-.09,1.095) {Path-guessing probability at $q=3/4$};
+ \node[anchor=west,ember] at (.195,.70) {Separate readers};
+ \draw[ember,thin] (.4,.635)--(.49,.49);
+ \node[anchor=west,pine] at (.53,.31) {One reader};
+ \draw[pine,thin] (.63,.37)--(.60,.5869776);
+ \draw[graphite,thin] (.2,.040063)--(.2,.20);
+ \fill[pine] (.2,.040063) circle[radius=1.7pt];
+ \fill[pine] (.6,.5869776) circle[radius=1.7pt];
+\end{tikzpicture}
+\caption{\label{fig:trine}Optimal trine scores at fixed $q$. Each point uses the target radius determined by $g$. The shaded interval admits a constant optimum. At $g=0.80$ the vertical segment spans about four percentage points. The gap closes inside the cyclic branch at $g=27/28$, where $\nu=2$. Endpoints of the plotted domain are limits.}
+\end{figure}
+
+\subsection{The cyclic score}
+
+For $0<q<1$ and $0<r<1$, define $u\in(0,1)$ by
+\begin{align}
+ a&=\frac{u}{p+qu},\quad N=1+a^2+u^2,\nonumber\\
+ r&=\frac{a+u+au}{N},\qquad C(q,r)=\frac{1+qa^2}{N}.
+ \label{eq:cyclic}
+\end{align}
+For uniqueness, let $t>p$, $u=(t-p)/(t+q)$ and take
+\begin{equation}
+ v=\frac{(a,1,u)^{\mathsf T}}{\sqrt N}
+ \ \propto\ (t^{-1},(t-p)^{-1},(t+q)^{-1})^{\mathsf T}.
+ \label{eq:vector}
+\end{equation}
+Let $m_i$ be the sum of the $i$th powers of the three entries on the right. Then $r=(m_1^2/m_2-1)/2$ increases continuously from zero to one, with derivative $m_1(m_1m_3-m_2^2)/m_2^2>0$ by strict Cauchy--Schwarz. Set
+\begin{equation}
+ b=1/m_1=\frac{u}{(1-u)(1+a+u)},\quad
+ s=t-b=p+b(a+u).
+ \label{eq:sb}
+\end{equation}
+
+\begin{theorem}[Trine optimum, computer-assisted]\label{th:triple}
+For $m=\ell=3$, $1/2\le q<g<1$ and the three phases above,
+\begin{align}
+ \Gamma_3=\max\av{\gamma_j}&=\max\{q,C(q,r)\},\nonumber\\
+ C(q,r)>q&\ \Longleftrightarrow\
+ r<r_+(q)=\tfrac12+\kappa .
+ \label{eq:triple}
+\end{align}
+The maximum in the first line is over all common apparatus designs with the prescribed targets. On the strict cyclic branch $r<r_+$, one optimum is
+\begin{align}
+ U_\circ e_i&=e_{i+1}\ \text{cyclically},\qquad
+ F_\circ=\operatorname{diag}(1,1,0),\nonumber\\
+ v^\circ_j&=(v_1,\bar\lambda_jv_2,\bar\lambda_j^2v_3)^{\mathsf T},
+ \qquad \tau^\circ_j=\prj{v^\circ_j}.
+ \label{eq:cycle3}
+\end{align}
+Here $v_i$ on the right denotes component $i$ of $v$ in Eq.~\eqref{eq:vector}. If $q>1/2$, every mean or worst-case optimizer on this branch agrees with Eq.~\eqref{eq:cycle3} up to a common unitary change of basis.
+\end{theorem}
+
+The value $C$ is attainable by Eq.~\eqref{eq:cycle3}. Direct multiplication gives $w_j=r\lambda_j$ and $H_{F_\circ}=\operatorname{diag}(q,1,0)$. For $\lambda_0=1$ the matrix
+\begin{align}
+ M_\circ &=(q+s)I-H_{F_\circ}-b(U_\circ+U_\circ^\dagger)\nonumber\\
+ &=\operatorname{diag}(t,t-p,t+q)-b\bm1\bm1^{\mathsf T}
+ \label{eq:cyclekernel}
+\end{align}
+is positive semidefinite with kernel spanned by $v$. Indeed congruence by the inverse square root of the diagonal term gives a projection. Diagonal conjugation gives the kernels at the other phases. In particular
+\begin{equation}
+ C=q+s-2br,\qquad C-q=(p-qu^2)/N.
+ \label{eq:calt}
+\end{equation}
+It follows by substituting $u=\sqrt{p/q}$ that the transition is at $r_+$. For fixed $r$ the score $C(q,r)$ strictly increases in $q$. To see this, use the same vector at a higher prior. Its score increases with slope $v_1^2>0$, and Eq.~\eqref{eq:cyclekernel} for the new prior bounds this trial from above by the new cyclic score.
+
+\subsection{Why the target equalities matter}
+
+One tempting route would bound $\av{\gamma_j}+2b\av{\Re(\bar\lambda_jw_j)}$ by $q+s$ on unrestricted inputs. Take $F=I$, $U=U_\circ$ and eigenstate inputs with $w_j=\lambda_j$. The bound fails when $2b>s$. For instance $q=3/4$ and $t=1$ give $b=21/61$ and $s=40/61$. These inputs have radius one, outside the problem. We use the exact targets twice, first to bound spectral data of $U$ and then to add a phase-dependent term of zero mean.
+
+\begin{lemma}[Three target constraints]\label{lem:CH}
+Put $x=\tr U$, $\eta=\det U$, $J=(1-r)^2(1+2r)$. Then
+\begin{equation}
+ (1+r^2)|x|^2+2r^3(1-\Re\eta)\le J .
+ \label{eq:CH}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cayley--Hamilton gives $U^2=xU-\eta\bar x I+\eta U^\dagger$. With the spectral distribution of $U$ in any state $\tau$, the random variable $Z$ of eigenvalues has $|Z|=1$ and mean $w$. Hence
+\[
+ |\tr(U^2\tau)-w^2|\le \mathbb E|Z-w|^2=1-|w|^2.
+\]
+At the targets the expression inside the modulus is
+$rx\lambda_j-\eta\bar x+r(\eta-r)\bar\lambda_j$.
+Its three modes are orthogonal under the trine mean. Squaring and averaging proves Eq.~\eqref{eq:CH}.
+\end{proof}
+
+\subsection{A rank-two upper bound}\label{sec:ranktwo}
+
+We first work with a rank-two projection. The rest of the proof handles other ranks and arbitrary effects by averaging. In the chosen basis let $F=I-D$, $D=\prj{e_3}$. Put
+\begin{align}
+ y&=\langle e_3|U|e_3\rangle,\quad z=2q-1,\quad k_0=pq,\nonumber\\
+ S&=sI+qD-pU^\dagger D U,\quad T=3s+z,\nonumber\\
+ c&=s+z,\qquad d=2s+z .
+ \label{eq:base}
+\end{align}
+Choose a real $\xi\ge0$ depending only on $q,u$. Introduce the dimensionless complex shift $h_*=\xi\eta\bar y$ and
+\begin{equation}
+ L_j=\lambda_j+h_*\bar\lambda_j,\quad
+ M_j=S-b(L_j U^\dagger+\bar L_j U).
+ \label{eq:M}
+\end{equation}
+Since $\av{\lambda_j^2}=0$, the shift does not affect
+\begin{equation}
+ \av{\tr(M_j\tau_j)}=C-\av{\gamma_j}.
+ \label{eq:meancost}
+\end{equation}
+It changes the average determinant, which is essential for strongly biased priors.
+
+Write $\sigma_j=\lambda_{\min}(M_j)$, $T_j=\tr M_j$, $G_j=e_2(M_j)$ and $d_j=\det M_j$, with $e_2$ the sum of pairwise eigenvalue products. Define
+\begin{align}
+ X&=\sqrt{J/(1+r^2)},\qquad H=\min\{2,J/(2r^3)\},\nonumber\\
+ T_*&=T-2b X(1+\xi),\nonumber\\
+ L_*&=\max\{2T_*/3,\ T_*-2(g-C)-2br\xi\}.
+ \label{eq:ellstar}
+\end{align}
+Here $g=G_q(r)$ also when we use this argument at the exchanged prior. Equation~\eqref{eq:CH} gives $|x|\le X$ and $1-\Re\eta\le H$.
+
+Suppose $\av{\gamma_j}\ge C$. Then each score is at least $3C-2g$. Thus
+$\sigma_j\le\tr(M_j\tau_j)\le 2(g-C)+2br\xi$. Also $\sigma_j\le T_j/3$ and $T_j\ge T_*$. We obtain $T_j-\sigma_j\ge L_*$. For $L_*>0$, the characteristic polynomial and completion of a scalar square give
+\begin{align}
+ d_j&=\sigma_j G_j-\sigma_j^2(T_j-\sigma_j),\nonumber\\
+ \av{d_j}&\le \av{\sigma_j}\av{G_j}
+       +\frac{\av{(G_j-\av{G_j})^2}}{4L_*}.
+ \label{eq:char}
+\end{align}
+
+The following explicit certificate is proved in Appendices~\ref{app:mom} and~\ref{app:cert}. The inequalities depending on scalar parameters are checked with outward rational bounds. Neither input states nor unitaries are discretized.
+
+\begin{lemma}[Rank-two certificate]\label{lem:cert}
+For all $U$ with $|x|\le X$ and $1-\Re\eta\le H$, the following bounds hold. In either parameter range below there exists $\xi\in[0,0.38]$ for which $L_*>0$, $\av{G_j}>0$ and, for some $\varepsilon_*>0$ depending only on the parameters,
+\begin{align}
+ \av{d_j}-\frac{\av{(G_j-\av{G_j})^2}}{4L_*}
+ &\ge 2b^3(1-\Re\eta)\nonumber\\
+ &\quad+\varepsilon_*(|x|^2+|y|^2).
+ \label{eq:cert}
+\end{align}
+The ranges are (i) $1/2\le q<1$, $0<r\le r_+(q)$ and (ii) $0.35\le q\le 0.5$, $0.9\le r<1$, always with $r<1$.
+\end{lemma}
+
+Under our supposition, Eq.~\eqref{eq:meancost} implies $\av{\sigma_j}\le0$. Equations~\eqref{eq:char} and~\eqref{eq:cert} force $\av{\sigma_j}=0$, $x=y=0$ and $\eta=1$. In particular $\av{\gamma_j}=C$. Now $U^3=I$ and $Ue_3,U^2e_3,e_3$ form an orthonormal cyclic basis. The shift in Eq.~\eqref{eq:M} vanishes. Equation~\eqref{eq:cyclekernel} and its two diagonal conjugates force every input onto the corresponding one-dimensional kernel. This proves the bound and its equality condition for rank two.
+
+\subsection{The other ranks}\label{sec:other}
+
+First assume $1/2\le q<1$ and $r\le r_+$. Ranks zero and three give $p$ and $q$. We show that a rank-one projection has mean at most $C$, strictly below it when $q>1/2$.
+
+For a rank-one projector the proof of Eq.~\eqref{eq:witness}, before minimizing over ranks, gives
+\begin{align}
+ \av{\gamma_j}&\le B(q,r),\nonumber\\
+ B(q,r)&=g-\frac{[p^{3/2}\sqrt g(1-g)-q^{3/2}g\sqrt{1-g}]^2}
+                        {2g-1}.
+ \label{eq:rankone}
+\end{align}
+On $0.65\le q\le0.9$ the direct comparison in Appendix~\ref{app:cert} gives $B<C$.
+
+On $1/2\le q\le0.65$ with $r\ge0.9$, exchange the paths. The rank-two bound in range (ii) gives $C(p,r)\le C(q,r)$, strictly if $q>1/2$. For $r\le0.9$ keep $r$ fixed. At $q=1/2$ path exchange and range (i) bound every rank-one strategy by the cyclic value. Keep the cyclic vector for this prior as a trial up to $q=0.65$. Its score $A(q)=(1+qa^2)/N$ is affine, with $a,u$ evaluated at prior $1/2$. At $0.65$ the second comparison in Appendix~\ref{app:cert} gives $B(0.65,r)<A(0.65)$. At fixed $r$ each strategy has unchanged feasibility and affine score as $q$ varies. Interpolating gives $\av{\gamma_j}\le A(q)\le C(q,r)$ with the required strictness.
+
+For $q\ge0.9$, write $F=\prj{e}$. The trace distance from a state $\tau_j$ to $F$ is at most $\sqrt{1-\bra{e}\tau_j\ket{e}}$ by pure-state decomposition and concavity. Consequently
+\[
+ |r\lambda_j-\bra{e} U\ket{e}|^2\le4(1-\bra{e}\tau_j\ket{e}).
+\]
+Average over $j$. The score is at most $1-qr^2/4$ on average. To compare, put $Y=p+qu$ and use $u\le\sqrt{p/q}\le1/3$ to obtain
+\begin{equation}
+ \frac{1-C}{r^2}=\frac{(Y^2+p)N}{(Y+1+u)^2}
+ \le\frac{19}{90}<\frac{q}{4}.
+ \label{eq:qbig}
+\end{equation}
+Indeed $N\le19/9$, and $(Y^2+0.1)/(Y+1+u)^2\le0.1$ on $0\le u\le1/3$, $u\le Y\le0.1+0.9u$. The last inequality is a convex cone constraint $\|(Y,\sqrt{0.1})\|_2\le\sqrt{0.1}(Y+1+u)$, satisfied at the four vertices.
+
+\subsection{Completion of the proof}
+
+The spectral threshold decomposition of $F$ bounds the mean for every effect. On the strict cyclic branch with $q>1/2$, equality requires rank two at almost every threshold. All such thresholds yield a single projection, so $F$ is that projection. The equality argument above applies. At $q=1/2$ exchanging paths supplies another optimizer of rank one. At $r=r_+$ mixtures of $I$ and $F_\circ$ work on the cyclic inputs.
+
+For $r>r_+$ replace $\tau_j$ by
+$(r_+/r)\tau_j+(1-r_+/r)\av{\tau_j}$. This gives radius $r_+$ and preserves the mean. Hence the mean is at most $q$, attainable by $F=I$. In both branches the optimal constructions have equal scores at the three labels, so the worst-case and mean optima agree. This proves Theorem~\ref{th:triple}.\hfill$\square$
+
+At $q=3/4$ the constant branch ends at $g\simeq0.79458$ (Fig.~\ref{fig:trine}). For $g=0.80$ and $0.90$ the optima are $0.76001578$ and $0.89674440$, respectively. These are different target circles. The second gives a smaller gap even though its individual benchmark is higher.
+
+\section{What a near-optimal score identifies}\label{sec:near}
+
+We use \emph{readout rigidity} to mean that a small score loss determines a common implementation to small error, up to the same basis change for the dynamics, the reader and the inputs. The isometry model and its dimensions are assumed. This is a statement about calibrated systems.
+
+\begin{proposition}[Local rigidity]\label{pr:near}
+Fix $q>1/2$, $q<g<1$, $r<r_+(q)$. Suppose
+$|w_j-r\lambda_j|\le e$ and $\av{\gamma_j}\ge C-\epsilon$, with $\epsilon,e\ge0$. Write $\Delta=\epsilon+e$ and $\Dt(\rho,\rho')=\|\rho-\rho'\|_1/2$. For some common unitary $W$,
+\begin{align}
+ &\|U-WU_\circ W^\dagger\|_{\rm op}
+ +\|F-WF_\circ W^\dagger\|_{\rm op}\nonumber\\
+ &\quad+\max_j\Dt(\tau_j,W\tau^\circ_jW^\dagger)
+   =O(\sqrt\Delta)\qquad(\Delta\downarrow0).
+ \label{eq:near}
+\end{align}
+The distance of $F$ to a rank-two projection is $O(\Delta)$. The square-root exponent in Eq.~\eqref{eq:near} is sharp even with exact targets. Constants may depend on $q,g$.
+\end{proposition}
+
+\begin{proof}
+By compactness every sequence with $\Delta\to0$ approaches the optimal orbit. Otherwise a subsequence bounded away from it would have an exact optimal limit, contradicting Theorem~\ref{th:triple}. In particular, for ordered eigenvalues $f_1\ge f_2\ge f_3$ of $F$, the threshold weight $\theta=f_2-f_3$ of the top-two spectral projection $P$ tends to one. All other ranks have mean at most $C-\delta_0$ for some fixed $\delta_0>0$ and sufficiently small $e$. This follows from strictness for exact targets and compactness for each rank.
+
+Use $P$ as the reader and diagonalize it. Write $D_P=\av{\tr(M_j\tau_j)}$ for Eq.~\eqref{eq:M} with the same $\xi$ as in the certificate. Then
+\[
+ \big|D_P-(C-\av{\gamma_j(P)})\big|\le 2b(1+\xi)e .
+\]
+At the limiting orbit $x=y=0$, $\eta=1$, $T_j-\sigma_j=T>L_*$ and $\av{G_j}>0$. Also $X,H$ in Eq.~\eqref{eq:ellstar} are strictly positive. Thus for all sufficiently small $\Delta$ the spectral bounds $|x|\le X$, $1-\Re\eta\le H$ and $T_j-\sigma_j\ge L_*$ still hold. These are the only target-dependent bounds needed for Eqs.~\eqref{eq:char} and~\eqref{eq:cert} once the matrices are defined. In particular
+\begin{align}
+ \varepsilon_*(|x|^2+|y|^2)+2b^3(1-\Re\eta)
+ &\le \av{\sigma_j}\av{G_j},\nonumber\\
+ 0\le\av{\sigma_j}&\le D_P .
+ \label{eq:controlQ}
+\end{align}
+Averaging the threshold components now gives
+$\theta D_P+(1-\theta)\delta_0\le\epsilon+2b(1+\xi)e$.
+Therefore $\|F-P\|_{\rm op}\le1-\theta=O(\Delta)$ and $D_P=O(\Delta)$. The mean of the $G_j$ is bounded, so Eq.~\eqref{eq:controlQ} implies
+$|x|+|y|+|1-\eta|=O(\sqrt\Delta)$.
+
+Cayley--Hamilton gives $U^3=I+O(\sqrt\Delta)$ and $U^2=U^\dagger+O(\sqrt\Delta)$ in operator norm. For $K=[Ue_3,U^2e_3,e_3]$ this gives $K^\dagger K=I+O(\sqrt\Delta)$ using the bound on $y$. Its polar unitary $W=K(K^\dagger K)^{-1/2}$ differs from $K$ by $O(\sqrt\Delta)$. The columns give $UW=WU_\circ+O(\sqrt\Delta)$ and $We_3=e_3+O(\sqrt\Delta)$.
+
+Finally $h_*=O(\sqrt\Delta)$. Each $M_j$ differs by $O(\sqrt\Delta)$ from the corresponding cyclic matrix conjugated by $W$. The latter has a simple zero with a fixed positive gap. The variational principle preserves at least half this gap for small $\Delta$, with $|\sigma_j|=O(\sqrt\Delta)$. Applying the limiting matrix to a unit lowest eigenvector $u_j$ of $M_j$ bounds its component perpendicular to $Wv^\circ_j$ by $O(\sqrt\Delta)$. Since
+\[
+ 0\le\tr[(M_j-\sigma_j I)\tau_j]\le 3D_P ,
+\]
+the gap gives $1-\bra{u_j}\tau_j\ket{u_j}=O(\Delta)$. The pure-state trace-distance bound and the triangle inequality prove Eq.~\eqref{eq:near}, after composing $W$ with the initial basis change.
+
+\emph{Sharpness of the exponent.}
+Keep the optimal $U_\circ,F_\circ$ and two of the inputs.
+At phase $1$ replace $v$ by
+$v(\theta)=\exp(\ii\theta\Pi)v$, where
+$\Pi=\bm1\bm1^{\mathsf T}/3$ commutes with $U_\circ$.
+All targets are preserved. Write $M(1)$ for the matrix in
+Eq.~\eqref{eq:cyclekernel}. Since $M(1)v=0$, the mean loss is
+\begin{equation}
+ \epsilon(\theta)=\tfrac13|\ee^{\ii\theta}-1|^2
+                \bra{v}\Pi M(1)\Pi\ket{v}.
+ \label{eq:sharploss}
+\end{equation}
+The coefficient is positive because $\Pi v$ is nonzero and is
+not parallel to $v$. For $\omega=\exp(2\pi\ii/3)$ put
+$J(\theta)=|\langle v(\theta)|v^\circ_1\rangle|^2$.
+Using $v'(0)=\ii\Pi v$ and Eq.~\eqref{eq:cycle3} gives
+\[
+ |J'(0)|=\frac{\sum_i v_i}{\sqrt3}
+            \left|\prod_{i<j}(v_i-v_j)\right|>0.
+\]
+Indeed the imaginary part of
+$(\sum_i\bar\omega^{i-1}v_i)(\sum_i\omega^{i-1}v_i^2)$
+has modulus $\sqrt3\,|\prod_{i<j}(v_i-v_j)|/2$.
+A common change of basis leaves the ideal overlap $J(0)$ unchanged.
+The change in the overlap of two density matrices, measured by the
+trace of their product, is at most the sum of their trace distances
+from the two reference states, by varying one effect at a time.
+Thus for every $W$ the maximum input distance is at least
+$|J(\theta)-J(0)|/2$. It is bounded below by a positive multiple
+of $|\theta|$ for small $|\theta|$, while the score deficit is
+quadratic. For the minimum score the deficit is three times the mean
+deficit in this family, giving the same sharp exponent.
+\end{proof}
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[x=.96cm,y=1cm,font=\figfont,text=graphite,
+ box/.style={draw=graphite,rounded corners=1pt,align=center,
+ minimum height=8mm,inner sep=4pt},
+ quant/.style={->,draw=pine,line width=.85pt,>=stealth},
+ info/.style={->,draw=ember,densely dashed,line width=.76pt,>=stealth}]
+ \node[box,fill=ember!5,minimum width=1.18cm] (lab) at (0,0) {Draw $j$};
+ \node[box,fill=pine!5,minimum width=1.58cm] (src) at (2.14,0) {Prepare\\$\widetilde V\tau_j\widetilde V^\dagger$};
+ \node[box,fill=pine!5,minimum width=1.76cm] (read) at (4.44,0) {One reader\\$F_+,F_-$};
+ \node[box,fill=graphite!4,minimum width=1.64cm] (ver) at (7.04,0) {Verify\\$\id-\prj{\psi_{s,j}}$};
+ \draw[info] (lab) -- node[above] {$j$} (src);
+ \draw[quant] (src) -- node[above] {$M$} (read);
+ \draw[info] (read) -- node[above] {$s$} (ver);
+ \draw[quant] (src.north) -- (2.14,1.04) -- node[above,text=pine] {qubit $S$} (7.04,1.04) -- (ver.north);
+ \draw[info] (lab.south) -- (0,-1.04) -- node[below,text=ember] {private phase label $j$} (7.04,-1.04) -- (ver.south);
+\end{tikzpicture}
+\caption{\label{fig:verify}A trial of the common-reader test.
+Solid lines carry quantum systems. Dashed lines carry classical data.
+The verifier uses the phase label only after the reader has committed.
+A click on the displayed projector counts as a failure.}
+\end{figure}
+
+\section{Testing a common reader with finite data}\label{sec:verify}
+
+\subsection{What must be calibrated?}\label{sec:calibration}
+
+With trusted access to an input basis, one can test the compression
+$C_0=\widetilde V^\dagger(E_0\otimes\id)\widetilde V$ of an actual
+isometry $\widetilde V$ on basis vectors and on the normalized
+superpositions $e_i+e_j$ and $e_i+\ii e_j$ for $i<j$. These $n^2$
+settings determine all entries of $C_0$. Suppose a calibration bounds
+$\norm{C_0-q\id}_{\rm op}\le\epsilon_0<\min(q,1-q)$. Polar decomposition
+of the two path blocks gives $A\sqrt{C_0}$ and $B\sqrt{\id-C_0}$.
+Here $\norm{\cdot}_{\rm op}$ is the operator norm.
+The ideal isometry $V$ of Eq.~\eqref{eq:isom} with these same $A,B$
+satisfies
+\begin{equation}
+ \norm{\widetilde V-V}_{\rm op}\le
+ \eta_0=\epsilon_0\sqrt{
+ \sum_{j=0}^1
+ \frac{1}{(\sqrt{q_j}+\sqrt{q_j-\epsilon_0})^2}} .
+ \label{eq:eta0}
+\end{equation}
+Here $q_0=q$ and $q_1=1-q$. This follows by
+bounding each square-root difference on the spectrum and adding the
+squared bounds on the orthogonal paths.
+
+For each input the two joint states are within trace distance $\eta_0$,
+by the pure-state distance formula and convexity.
+For the three-phase example the ideal model therefore has a
+score error of at most $\eta_0$ and a normalized coherence error
+of at most $\eta_0/\kappa$ relative to the actual one, since the
+off-diagonal displacement is bounded by qubit trace distance.
+For the local bound in Proposition~\ref{pr:near} add these errors to $\epsilon$ and $e$, respectively, on the ideal polar realization. The following test instead uses the actual path blocks directly.
+
+\subsection{A binary test of the common reader}\label{sec:verification}
+
+Return to equal dimensions $n=\ell=m\ge2$. Fix $h\in(1/2,1)$
+and a list of $n$ distinct phases in advance.
+As in Fig.~\ref{fig:verify}, independently choose $j$ with probability $\mu_j$ in Eq.~\eqref{eq:weights} and
+prepare input $\tau_j$. The label is private to the source and verifier.
+The reader sees only the memory and commits
+to $s=\pm1$ using the same POVM on every trial. A trusted verifier
+uses $j$ and the committed guess to measure the qubit. Record a
+failure on projection onto
+the orthogonal complement of
+\begin{equation}
+ \ket{\psi_{s,j}}=\sqrt{(1+s d_h)/2}\ket{0}
+  +\lambda_j\sqrt{(1-s d_h)/2}\ket{1}.
+ \label{eq:verification}
+\end{equation}
+We assume a local memory measurement with no further action on the
+qubit. The joint failure effect is
+$\sum_s(\id-\prj{\psi_{s,j}})\otimes F_s$.
+Direct expansion gives conditional probability
+$\delta_j$ in Eq.~\eqref{eq:witness}, with
+$w_j=(\rho_j)_{10}/\kappa$ for the path marginal $\rho_j$ defined at the nominal $q$.
+Here $\gamma_j$ is the score that a path measurement would give.
+The verification trial requires only one qubit measurement.
+For $h=g$, an individually optimized reader for each pure joint realization
+of the target marginals gives zero failures by Eq.~\eqref{eq:resid}.
+
+\subsection{The determinant with imperfect calibration}
+
+\begin{theorem}[A calibrated test for one reader]\label{th:calibrated}
+Let $n=\ell=m\ge2$, with $n$ distinct phases, and
+$0\prec C_0\prec\id$. The inputs in the verification protocol
+may be arbitrary. Suppose the spectrum of $C_0$ lies in a closed
+interval $J\subset(0,1)$. Write $\Delta_h(p)$ for
+Eq.~\eqref{eq:deth} with $q=p$. Then
+\begin{equation}
+ P_{\rm fail}=\sum_j\mu_j\delta_j\ \ge\
+ B_J=\frac{1}{S_\Lambda^2}\min_{p\in J}\Delta_h(p)^2 .
+ \label{eq:calibrated}
+\end{equation}
+For a prescribed $C_0$, zero failure is possible for some choice
+of the polar unitaries, inputs and one reader precisely when
+\begin{equation}
+ \frac n2+\frac{\log\det[C_0(\id-C_0)^{-1}]}
+                      {2\log[h/(1-h)]}\in\{0,\ldots,n\}.
+ \label{eq:polar-rank}
+\end{equation}
+Allowing $C_0$ itself to vary in the interval model, some apparatus
+has zero failure precisely when $J$ contains at least one of
+\begin{equation}
+ p_k=\left[1+\left(\frac{1-h}{h}\right)^{(2k-n)/n}\right]^{-1},
+ \quad k=0,\ldots,n .
+ \label{eq:critical}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $F=P$ a projection of rank $k$, put $P'=\id-P$,
+$D_a=\sqrt a\,P+\sqrt{1-a}\,P'$ and $T=\sqrt{\id-C_0}$.
+The actual path blocks give the matrix polynomial
+\begin{equation}
+ \widetilde Q(\lambda)=D_h BT-\lambda D_{1-h}A\sqrt{C_0}.
+ \label{eq:polarQ}
+\end{equation}
+It is a contraction, the product of the coisometry
+$[-\lambda D_{1-h},D_h]$ and $\widetilde V$. Taking the partial
+inner product of the joint state with the orthogonal vector on
+each branch of Eq.~\eqref{eq:verification} shows that the two
+failure terms are the squared Hilbert--Schmidt norms of
+$P\widetilde Q(\lambda_j)\sqrt{\tau_j}$ and
+$P'\widetilde Q(\lambda_j)\sqrt{\tau_j}$. Hence
+$\delta_j\ge|\det\widetilde Q(\lambda_j)|^2$ as in
+Eq.~\eqref{eq:detloss}.
+
+The constant and leading coefficients of this determinant have
+moduli
+\begin{align}
+ \widetilde a_k&=\sqrt{\det(\id-C_0)\,h^k(1-h)^{n-k}},\nonumber\\
+ \widetilde b_k&=\sqrt{\det C_0\,(1-h)^k h^{n-k}} .
+ \label{eq:polarcoef}
+\end{align}
+Interpolation as in Eq.~\eqref{eq:interp} gives
+$S_\Lambda\sqrt{P_{\rm fail}}\ge
+|\widetilde a_k-\widetilde b_k|$.
+The signed difference decreases in each eigenvalue of $C_0$,
+so it lies between its values at the scalar endpoints of $J$.
+It equals $a_k(p)-b_k(p)$ for some $p\in J$ by continuity.
+This proves Eq.~\eqref{eq:calibrated} for projections. The spectral
+threshold decomposition extends it to all effects by affinity of
+the failure probability.
+
+A zero average requires a projective component with zero average.
+Equating the moduli in Eq.~\eqref{eq:polarcoef} gives
+Eq.~\eqref{eq:polar-rank} with the left side equal to $k$.
+Conversely choose $P$ of that rank and any unitary $A$. Put
+$H=D_h^{-1}D_{1-h}A\sqrt{C_0}\,T^{-1}$. Then $|\det H|=1$.
+The unitary construction in Theorem~\ref{th:fixed} supplies $B$
+such that $B^\dagger H$ has eigenvalues $\bar\lambda_j$.
+Since
+\[
+ \widetilde Q(\lambda)=D_hB(\id-\lambda B^\dagger H)T,
+\]
+a normalized kernel vector at each phase gives the required input.
+Finally $a_k(p)-b_k(p)$ vanishes precisely at $p_k$. If $p_k\in J$,
+choose $C_0=p_k\id$ and apply the construction, including at
+$k=0,n$. Otherwise the bound is positive for every allowed $C_0$.
+\end{proof}
+
+The threshold for zero failure is exact. The positive lower bound
+in Eq.~\eqref{eq:calibrated} can be loose. In particular, choosing
+$C_0=p_k\id$ need not realize a nominal path probability $q$.
+Imposing the original target marginals would add constraints to
+the converse. For $J=\{q\}$ and $h=g$, Eq.~\eqref{eq:polar-rank}
+reduces to the integer test of Corollary~\ref{cor:free}.
+
+\subsection{Failure counts and calibration uncertainty}
+
+Use independent repetitions with the same apparatus and label
+distribution. Let $K$ denote the number of failures in $N$ trials.
+For a prespecified cutoff $c$, a valid one-sided bound under the
+common-reader model is
+\begin{equation}
+ \Prob(K\le c)\le\sum_{a=0}^c\binom{N}{a}B_J^a(1-B_J)^{N-a}.
+ \label{eq:bintail}
+\end{equation}
+The binomial lower tail decreases with the probability of a failure.
+
+\subsection{Calibration and power for a three-level memory}
+
+Take $q=3/4$, $h=0.9$, $J=[0.70,0.80]$ and the trine. Evaluating the rank-dependent signed differences at both endpoints gives $B_J=0.00007735916\ldots$ in Eq.~\eqref{eq:calibrated}. We use independent trials, a stationary apparatus, trusted preparation of twelve calibration states and an ideal verifier. The null is one common reader in the dimension and causal model of the test. Rejecting it cannot identify which assumption failed.
+
+Prepare the computational basis and the three bases with vectors $3^{-1/2}(\omega^{b'i^2+ki})_{i=0}^2$ for $b',k=0,1,2$, with $\omega=\exp(2\pi\ii/3)$. Write $P_a$ for their projectors. These bases are mutually unbiased~\cite{scott}. In the squared Fourier sums, summing over $i$ at a fixed nonzero index difference gives zero. Thus cross-basis squared overlaps are $1/3$. Their four traceless diagonal spaces are orthogonal and span the eight traceless Hermitian directions. This gives
+\[
+ \sum_a P_a\tr(P_a X)=X+I\tr X.
+\]
+For $M=6700$ shots per setting, let $\widehat f_a$ be the path-zero frequency and set
+\[
+ \widehat C_0=\sum_a\widehat f_a(P_a-I/4).
+\]
+The estimate is unbiased. Continue to new verification trials only if $\|\widehat C_0-0.75I\|_{\rm op}\le0.033$. Otherwise stop without rejecting.
+
+If the true spectrum leaves $J$, take a fixed offending eigenvector $v$ before observing the data. Passing requires a one-sided deviation of at least $0.017$ on $v$. The sum of squared reconstruction coefficients is $\sum_a(\bra{v} P_a\ket{v}-1/4)^2=3/4$. Hoeffding's bound~\cite{hoeff} therefore gives a pass probability at most
+$\exp[-2M(0.017)^2/(3/4)]<0.00573$. If the spectrum lies inside $J$, the probability of zero failures in $41\,608$ fresh trials is at most $(1-B_J)^{41608}<0.04$. These cases give size below $0.05$, with a maximum of $80\,400+41\,608=122\,008$ trials.
+
+To bound the probability of stopping at the nominal $C_0=0.75I$, put $Z=\widehat C_0-C_0$. For every Hermitian $A$,
+$\sum_a[\tr A(P_a-I/4)]^2=\tr(A^2)-(\tr A)^2/4$.
+Thus $\mathbb E\exp(\tr AZ)\le\exp(\|A\|_2^2/(8M))$ by Hoeffding's lemma, using the Hilbert--Schmidt norm. Average over $A=2\sqrt{Mt}\,G$ for a standard real Gaussian $G$ in the nine-dimensional Hermitian space. Then
+\[
+ \mathbb E\exp(2Mt\|Z\|_2^2)\le (1-t)^{-9/2},\qquad 0<t<1.
+\]
+With $x=4M(0.033)^2$ and $t=1-9/x$, Markov's inequality and $\|Z\|_{\rm op}\le\|Z\|_2$ bound the stopping probability by $\exp[-(x-9-9\log(x/9))/2]<0.00825$.
+
+For a specified alternative with nominal compression and independent failure probability $10^{-5}$ per fresh trial, including the chance of stopping at calibration gives power at least $0.99175(1-10^{-5})^{41608}>0.654$. A different prespecified design uses $120\,000$ verification trials and rejects for at most three failures. The conditional null tail is below $0.0174$ inside $J$, and the power including calibration exceeds $0.958$ for that same alternative. These calculations illustrate sensitivity to noise. The verifier failure probability differs from the path-score gap in Fig.~\ref{fig:trine}.
+
+\section{Discussion}
+
+The endpoint multiplicities of a measurement determine whether a source can make it optimal at a prescribed list of phases. They provide information that memory dimension alone misses. In three dimensions the integer obstruction also has a quantitative counterpart. At low coherence a near-optimal common score constrains the underlying implementation. At high coherence the best common score can coincide with a constant guess. Both conclusions depend on one physical constraint that covers the whole input subspace and on withholding the phase label.
+
+This leaves two distinct experimental questions. The conditional test can exclude a common-reader model under calibrated assumptions. Determining the implementation from observed near-optimal scores additionally requires simultaneous bounds on the complex coherences and on the apparatus dimensions. Proposition~\ref{pr:near} gives an asymptotic rate. Explicit finite reconstruction constants, sharp bounds for other phase lists, and the effect of nonideal verifier operations remain open.
+
+\subsection*{Scope, related manuscript and reproducibility}
+The companion article~\cite{companion} examines the physical interpretation of preparation invariance, with the same qubit example. Both manuscripts develop a preliminary joint draft~\cite{previous}. The fixed-effect formula, the trine analysis across priors and the revised finite-data design are presented here. The companion does not supply a premise of the proof.
+
+The \href{https://github.com/basketktri-ux/fixed-path-readout-rigidity/tree/v1.0.0/verification}{versioned verification directory} contains the scalar certificates, phase constructions and the local optimization. The input data are analytical or synthetic. No experimental observations are reported. The author proposed the motivating question and directed the work. OpenAI Codex contributed substantially to literature searches, mathematical formulation, derivations, software, internal checks and English drafting. This preprint has not undergone independent peer review.
+
+\appendix
+\section{The shifted determinant argument}\label{app:mom}
+
+We give the reduction behind Lemma~\ref{lem:cert}. All quantities in this appendix are at fixed $q,r$. Let $\mathbf v=(x,y)^{\mathsf T}$, using $x,y$ from Lemma~\ref{lem:CH} and Eq.~\eqref{eq:base}. Define
+\begin{align*}
+ A_*&=s k_0/b^2,\qquad W_*=c|x|^2-2z\Re(\bar x y),\\
+ G_*&=3s^2+2sz-k_0-3b^2,\\
+ f&=(-d,z),\qquad w'=(b,-3b\xi).
+\end{align*}
+Here $f,w'$ are rows. The symbol $w'$ is unrelated to the target coherences. The shift obeys $|h_*|\le\xi$. We use $\xi=0$ when $z<0$.
+
+\subsection{Three polynomial identities}
+
+With the coefficient $Z_*$ defined below, expansion gives
+\begin{align}
+ \av{G_j}&=G_*+k_0|y|^2+b^2\big[|x|^2+
+ |h_*|^2(|x|^2-3)\nonumber\\
+ &\hspace{34mm}+4\Re(h_*\bar\eta x)\big],\nonumber\\
+ G_j-\av{G_j}&=2b\Re(\bar\lambda_j Z_*),\nonumber\\
+ Z_*&=(f+\bar\eta w')\mathbf v+h_*\overline{f\mathbf v}
+       +b\bar h_*^2\eta\bar x+b\bar h_*|x|^2 .
+ \label{eq:mom2}
+\end{align}
+The average determinant satisfies
+\begin{align}
+ \frac{\av{d_j}-2b^3(1-\Re\eta)}{b^2}
+ &= W_*+A_*|y|^2+|h_*|^2(W_*-T)\nonumber\\
+ &\quad+4\Re[h_*\bar\eta(sx+zy)]-2b\Re R_*,\nonumber\\
+ R_*&=\bar\eta[h_*^3+(\bar h_*+h_*^2)(x^2-2\eta\bar x)].
+ \label{eq:mom3}
+\end{align}
+
+For verification put $V_j=L_j U^\dagger+\bar L_j U$. For a general complex $L$ and $V_L=LU^\dagger+\bar L U$, direct multiplication gives
+\begin{align*}
+ e_2(V_L)&=|L|^2(|x|^2-3)+2\Re(L^2\bar\eta x),\\
+ \operatorname{adj}V_L&=L^2\bar\eta U+\bar L^2\eta U^\dagger\\
+ &\quad+|L|^2[(|x|^2-1)I-xU^\dagger-\bar xU],\\
+ \det V_L&=2\Re[\bar\eta (L^3+L^2\bar L(x^2-2\eta\bar x))].
+\end{align*}
+The last line follows by factoring $U^\dagger$ and using $\tr U^2=x^2-2\eta\bar x$. In the first two lines one may use $\operatorname{adj}V=V^2-(\tr V)V+e_2(V)I$. Also $\tr(SU)=sx+zy$ and $e_2(S)=3s^2+2sz-k_0(1-|y|^2)$. Substitute the expansion of $e_2(S-bV_j)$ with linear term $-b(T\tr V_j-\tr(SV_j))$ to obtain Eq.~\eqref{eq:mom2}.
+
+For the determinant use
+\begin{align*}
+ d_j &=\det S-b\tr[(\operatorname{adj}S)V_j]\\
+     &\quad+b^2\tr[(\operatorname{adj}V_j)S]-b^3\det V_j.
+\end{align*}
+Here $\det S=s[s^2+sz-k_0(1-|y|^2)]$ by restricting the two rank-one terms to their span. The trine averages of $L_j,L_j^2,|L_j|^2,L_j^3,L_j^2\bar L_j$ are, respectively, $0,2h_*,1+|h_*|^2,1+h_*^3,\bar h_*+h_*^2$. At $x=y=0$, $\eta=1$ the constant cancels by Eq.~\eqref{eq:cyclekernel}. This yields Eq.~\eqref{eq:mom3}.
+
+\subsection{A two-dimensional positivity test}
+
+First, $\av{G_j}\ge G_*-7b^2\xi^2$ by completing the square in $|x|$ in Eq.~\eqref{eq:mom2}. Define a Hermitian $2\times2$ matrix $P$ by
+\begin{align}
+ P_{11}&=c-2b\xi,\qquad
+ P_{12}=-z+2\xi s+2b\xi\bar\eta,\nonumber\\
+ P_{22}&=A_*+4\xi z-\xi^2(T+z^2/c)\nonumber\\
+ &\qquad -2b\xi^2[\xi+X(X+2)] .
+ \label{eq:P}
+\end{align}
+Here $c=q+b(a+u)>0$. The right side of Eq.~\eqref{eq:mom3} is at least $\mathbf v^\dagger P\mathbf v$. In detail, $W_*\ge-z^2|y|^2/c$ and $|y|\le1$ give the bound on the term with $|h_*|^2$. In $-2b\Re R_*$ keep $4b\Re(\bar h_*\bar x)$ as a cross term. The remaining terms are bounded below by
+\[
+ -2b\big[\xi |x|^2+\xi^2|y|^2(\xi+X^2+2X)\big].
+\]
+
+Next put $B_*=b\xi(\xi+X)$ and $f_\eta=f+\bar\eta w'$. The last two terms of $Z_*$ together have modulus at most $B_*|x|$. Weighted Cauchy--Schwarz gives
+\begin{align}
+ |Z_*|^2&\le \mathbf v^\dagger R\mathbf v,\nonumber\\
+ R&=(1+\xi+B_*)\big[f_\eta^\dagger f_\eta+\xi f^\dagger f
+                  +B_*\operatorname{diag}(1,0)\big].
+ \label{eq:R}
+\end{align}
+Since $\av{(G_j-\av{G_j})^2}=2b^2|Z_*|^2$, it suffices to establish
+\begin{align}
+ G_*-7b^2\xi^2&>0,\qquad L_*>0,\nonumber\\
+ \mathcal M=P-R/(2L_*)&\succ0\quad(1-\Re\eta\le H,\ |\eta|=1).
+ \label{eq:test}
+\end{align}
+The smallest eigenvalue has a positive minimum over the compact arc for each fixed $q,r$ and successful $\xi$. Multiplying this minimum by $b^2$ gives an admissible $\varepsilon_*$ in Eq.~\eqref{eq:cert}. The specialization $\xi=0$ loses positivity in part of the high-prior region. The opposite trine harmonic in Eq.~\eqref{eq:M} allows a nonzero $\xi$ without changing the mean score on exact targets.
+
+\section{Finite interval certificates}\label{app:cert}
+
+This appendix specifies the computer-assisted part of the proof. The programs use only the Python standard library. Every accepted box satisfies strict inequalities for its entire extent. An excluded box is disjoint from the specified domain. A subdivision limit triggers an error.
+
+\subsection{Checking the determinant on an arc}
+
+For fixed scalar parameters the diagonal entries and real off-diagonal part of $\mathcal M$ are affine in $v=1-\Re\eta$. The imaginary part is a real multiple of $\Im\eta$. As $(\Im\eta)^2=v(2-v)$ the determinant is quadratic in $v$. For $D(v)=\det\mathcal M$ require
+\[
+ D(0),D(H)>0,\qquad 4D(H/2)>D(0)+D(H).
+\]
+These are the three positive Bernstein coefficients on $[0,H]$. Together with positivity of the first diagonal entry at both ends they suffice by Sylvester's criterion. With $\xi=0$ the determinant is affine because only one entry of $w'$ is nonzero and $P$ is constant. Then endpoint tests suffice.
+
+\subsection{Scaling and subdivision}
+
+Use $u$ from Eq.~\eqref{eq:cyclic}, with $qu^2\le p$ on the branch $r\le r_+$ when $q\ge1/2$. For the first two rows of Table~\ref{tab:cert} take $\xi=0$ and multiply $s,b,c,d,T,L_*$ by $1-u$, denoting scaled values by hats. For example
+\begin{align*}
+ \hat b&=u/(1+a+u),\qquad A_0=\hat b(a+u),\\
+ \hat s&=p(1-u)+A_0,\qquad\hat c=q(1-u)+A_0.
+\end{align*}
+The matrix tested is $(1-u)\mathcal M$ under the congruence $\operatorname{diag}(1,b)$. Its $P$ part has entries $\hat c,-z\hat b,\hat s k_0$ and the rows in the $R$ part become $(-\hat d,z\hat b)$ and $(\hat b,0)$ with denominator $2\hat L_*$. Test $(1-u)^2 G_*>0$. All expressions used have one-sided limits at the endpoints. Interior scaling factors are strictly positive.
+
+For $q\ge0.9$ two coordinate charts cover the remaining domain. Use $(p,w)$ with $u=pw$, $0\le p\le0.1$, $0\le w\le1$ for $u\le p$. Use $(u,w)$ with $p=uw$, $0\le u\le1/3$, $0\le w\le1$ otherwise. In the second chart retain $p\le0.1$, $qu\le w$. Set $b_0=b/u=1/[(1-u)(1+a+u)]$. In the first chart $a=w/(1+qw)$ and in the second $a=1/(w+q)$. Divide the bound on $\av{G_j}$ by the first coordinate in each chart. In the first chart apply the congruence $\operatorname{diag}(1,w)$, so the term $w^2 A_*$ becomes $(s/p)q/b_0^2$. In the second $A_*=(s/u)wq/b_0^2$. Each ratio is evaluated by cancellation in $s=p+b(a+u)$. One may replace $g-C$ in Eq.~\eqref{eq:ellstar} by $p$ to get a lower bound, since $C\ge q$ here. The search in the second chart takes $100\xi$ in $\{0,10,15,20,24,28,32,35,38\}$. Only one successful value per box is needed. The first chart uses zero.
+
+\begin{table}[!tbp]
+\caption{\label{tab:cert}Certificate counts. Each pair gives accepted and excluded boxes. The primary implementation uses outward integer arithmetic in units of $10^{-16}$. The second uses fractions and dyadic root enclosures. The two subdivisions differ.}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Test & Primary & Second\\ \hline
+Rank two, $0.5\le q\le0.9$ & 880 / 25 & 433 / 13\\
+Exchange, $0.35\le q\le0.5$ & 51 / 28 & 11 / 4\\
+$0.9\le q<1$, $u\le p$ & 45 / 0 & 280 / 0\\
+$0.9\le q<1$, $u\ge p$ & 750 / 92 & 3159 / 178\\
+Rank one, direct & 457 / 57 & 448 / 58\\
+Rank one, interpolation & 17 / 12 & 10 / 4
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The first two charts in $(q,u)$ start with $u\in[0,1]$. The exchanged case requires $r\ge0.9$. The primary program encloses $1/3$ from above in the high-prior chart. Bisection replaces a box by two closed children with a common face. All comparisons use outward lower or upper bounds as appropriate. For instance $J/(1+r^2)$ and $J/(2r^3)$ decrease in $r$ and may be evaluated at a lower endpoint, with $H=2$ allowed whenever that endpoint is zero. The primary files are \texttt{bounds.py} and \texttt{high.py}. The second check uses \texttt{exact\_check.py} and \texttt{recheck\_high.py}. It uses a different finite menu in the last chart and verifies its own cover.
+
+\subsection{Two rank-one comparisons}
+
+Take a trial cyclic vector calculated at $q_*$ and scored at $q$. Write $Y=1-q_*+q_*u$, $a=u/Y$, $N=1+a^2+u^2$, $r=(a+u+au)/N$, $g=G_q(r)$ and $A=(1+qa^2)/N$. The test is
+\begin{align}
+ \frac{1-B}{r^2}
+ &=\frac{k_0}{g}+
+ \frac{k_0[q^3 g+p^3(1-g)-2k_0^2 r]}{2g-1}\nonumber\\
+ &>\frac{(Y^2+p)N}{(Y+1+u)^2}=\frac{1-A}{r^2}.
+ \label{eq:comp}
+\end{align}
+These expressions follow by cancellation using $g(1-g)=k_0r^2$ and extend to $u=0$. For the direct row use $q_*=q\in[0.65,0.9]$ with $qu^2\le p$. For interpolation use $q=0.65$, $q_*=1/2$ with $r\le0.9$. This completes the scalar comparisons in Sec.~\ref{sec:other} and the proof of Lemma~\ref{lem:cert}.
+
+\subsection{Checks outside the proof}
+
+We independently parameterized $U$ by three eigenphases. In its eigenbasis the probabilities on each eigenvalue solve a real $3\times3$ linear system fixing the trace and complex overlap. Noncollinear targets ensure a nondegenerate spectral triangle. Two relative phases per pure input then suffice. We optimized the common mean from the eigenvalues of $q\bar\tau-pU\bar\tau U^\dagger$, with $\bar\tau=\av{\tau_j}$. This objective uses no cyclic formula. At ten parameter pairs, including $q=0.999$, we used 48 general and 16 symmetry-seeded starts each. At each retained solution both the mean and its worst label agreed with Eq.~\eqref{eq:triple} within $10^{-7}$. A separate test evaluated Eqs.~\eqref{eq:mom2} and~\eqref{eq:mom3} from 4,000 random matrices. These local searches and identity checks are diagnostics. Only the scalar certificates enter the proof.
+
+\section{A stronger trine witness}\label{app:sharper}
+
+For the trine, suppose $q\ge1/2$. Use $h,d_h$ from Eq.~\eqref{eq:deth} and set $D_{\rm av}=\av{\delta_j}$. For a rank-two projection use the basis of Eq.~\eqref{eq:base}. Write $a'=a_2$, $b'=b_2$, $m_*=(a'-b')^2$ with $n=3$. Define
+\begin{align*}
+ R_0 &=k_0[h(1-h)|x|^2+d_h^2|y|^2],\\
+ Y_0 &=3(h-d_h q)^2+2d_h(h-d_h q)z\\
+     &\hspace{14mm}-k_0[d_h^2+3h(1-h)] .
+\end{align*}
+In the pencil of Eq.~\eqref{eq:respoly} write $T'=EC^{-1}$, where $C$ here is the coefficient matrix. The determinant coefficients in increasing degree are
+\[
+ a'\eta,\quad -a'\eta\tr(U^\dagger T'),\quad
+ b'\tr((T')^{-1}U),\quad -b'.
+\]
+Only the constant and cubic modes coincide on the trine. Orthogonality and Eq.~\eqref{eq:detloss} give
+\begin{align*}
+ D_{\rm av}&\ge\av{|\det Q(\lambda_j)|^2}\\
+ &=|a'\eta-b'|^2+k_0\big[p h |(1-h)x+d_hy|^2\\
+ &\hspace{26mm}+q(1-h)|hx-d_hy|^2\big]\\
+ &\ge m_*+pR_0,
+\end{align*}
+where the last inequality replaces $q$ in the bracket by $p$ and cancels cross terms.
+
+For $K_j=Q(\lambda_j)^\dagger Q(\lambda_j)$, the nonoscillating matrix is
+$(h-d_hq)I+d_h(qD-pU^\dagger DU)$ and the oscillation equals $-\kappa\sqrt{h(1-h)}(\bar\lambda_jU+\lambda_jU^\dagger)$. Expanding $e_2$ as in Appendix~\ref{app:mom} gives $\av{e_2(K_j)}=Y_0+R_0$. The smallest eigenvalue of $K_j$ is at most $\delta_j$, hence $|\det Q(\lambda_j)|^2\le\delta_j e_2(K_j)$. Cauchy--Schwarz now gives
+\begin{align*}
+ m_*&\le|\av{\det Q(\lambda_j)}|^2\le D_{\rm av}(Y_0+R_0)\\
+ &\le D_{\rm av}[Y_0+(D_{\rm av}-m_*)/p].
+\end{align*}
+For $m_*>0$ the positive root bounds $D_{\rm av}$ from below. Take the minimum of this bound and $(a_k-b_k)^2$ for the three other ranks before averaging spectral thresholds.
+
+At $q=3/4$, $h=221/250$, \texttt{trine\_determinant.py} gives $D_{\rm av}>0.00305685803059$ by rational arithmetic. For the original targets with $g=9/10$,
+\[
+ \av{\gamma_j}=
+ \frac{h-2\sqrt{h(1-h)g(1-g)}-D_{\rm av}}{2h-1}
+ <0.896885664 .
+\]
+This bounds the score with a different witness setting while keeping the same prescribed marginals. It certifies over $95.66\%$ of the exact loss from $g$ at those parameters.
+
+\bibliography{references}
+\end{document}
